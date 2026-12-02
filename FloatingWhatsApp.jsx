@@ -1,4 +1,4 @@
-﻿import { MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { WHATSAPP_BASE_URL } from './academyData';
 
 export default function FloatingWhatsApp() {
@@ -15,4 +15,3 @@ export default function FloatingWhatsApp() {
     </a>
   );
 }
-

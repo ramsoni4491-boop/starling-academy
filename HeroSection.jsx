@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Zap, ArrowRight, Phone } from 'lucide-react';
 import {
@@ -71,7 +71,7 @@ export default function HeroSection({ onBookDemo, onScrollToChallenge }) {
             {/* Glowing Pill Badge */}
             <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-400/35 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-amber-300 shadow-[0_0_24px_rgba(245,158,11,0.18)] mb-5">
               <span className="h-2 w-2 rounded-full bg-[#F59E0B] animate-pulse" />
-              <span>Admissions Open â€¢ CBSE &amp; GSEB English Medium â€¢ Visnagar</span>
+              <span>Admissions Open • CBSE &amp; GSEB English Medium • Visnagar</span>
             </div>
 
             {/* Bold H1 Headline */}
@@ -84,12 +84,12 @@ export default function HeroSection({ onBookDemo, onScrollToChallenge }) {
 
             {/* Subtitle / Brand Track Strip */}
             <p className="text-xs sm:text-sm font-medium text-[#38BDF8] tracking-wide mb-3">
-              CBSE &amp; GSEB Excellence (Nursery to Class 10) â€¢ Abacus &amp; Vedic Maths â€¢ Brain Development â€¢ Spoken English &amp; Campus-to-Corporate
+              CBSE &amp; GSEB Excellence (Nursery to Class 10) • Abacus &amp; Vedic Maths • Brain Development • Spoken English &amp; Campus-to-Corporate
             </p>
 
             {/* Subheadline */}
             <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-2xl mb-6">
-              From foundational school mastery (Nursery to Class 10) to lightning-fast Abacus, Vedic Maths, Brain Development, and Spoken Englishâ€”engineered for real results.
+              From foundational school mastery (Nursery to Class 10) to lightning-fast Abacus, Vedic Maths, Brain Development, and Spoken English—engineered for real results.
             </p>
 
             {/* Quick Subject Pills synced to Floating Stage */}
@@ -201,4 +201,3 @@ export default function HeroSection({ onBookDemo, onScrollToChallenge }) {
     </section>
   );
 }
-

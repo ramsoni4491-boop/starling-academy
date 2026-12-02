@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Check,
@@ -106,7 +106,7 @@ export default function AdvantageBento() {
                   {comparison.badge}
                 </span>
                 <span className="font-mono-num text-xs text-[#94A3B8]">
-                  Science â€¢ Maths â€¢ English â€¢ SST
+                  Science • Maths • English • SST
                 </span>
               </div>
 
@@ -280,7 +280,7 @@ export default function AdvantageBento() {
               Future-Ready Skills
             </h3>
             <p className="text-xs sm:text-sm text-[#94A3B8] mt-2 leading-relaxed">
-              Marks matterâ€”but speed, focus, and communication build lifelong leaders. We combine STEM thinking, cognitive brain training, Abacus &amp; Vedic Maths, and real-world Spoken English under one roof.
+              Marks matter—but speed, focus, and communication build lifelong leaders. We combine STEM thinking, cognitive brain training, Abacus &amp; Vedic Maths, and real-world Spoken English under one roof.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2">
@@ -305,4 +305,3 @@ export default function AdvantageBento() {
     </section>
   );
 }
-

@@ -1,4 +1,4 @@
-﻿import { motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Compass, FileSpreadsheet, TrendingUp } from 'lucide-react';
 import { TRANSFORMATION_STEPS } from './academyData';
 
@@ -79,4 +79,3 @@ export default function TransformationTimeline() {
     </section>
   );
 }
-

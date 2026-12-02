@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import {
@@ -99,13 +99,13 @@ export default function SpeedChallenge({ onBookSpeedDemo }) {
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-400/35 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#F59E0B] mb-2.5">
                 <Zap className="h-3.5 w-3.5" />
-                Test Your Speed â€¢ Live Lab Widget
+                Test Your Speed • Live Lab Widget
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
                 10-Second Vedic Maths &amp; Logic Mini-Challenge
               </h2>
               <p className="text-xs sm:text-sm text-[#94A3B8] mt-1">
-                Answer 3 rapid-fire questionsâ€”see how Starlingâ€™s shortcuts turn tough math into instant mental wins.
+                Answer 3 rapid-fire questions—see how Starling’s shortcuts turn tough math into instant mental wins.
               </p>
             </div>
 
@@ -144,7 +144,7 @@ export default function SpeedChallenge({ onBookSpeedDemo }) {
                   {/* Progress Bar */}
                   <div className="flex items-center justify-between text-xs text-[#94A3B8] mb-2">
                     <span className="font-semibold text-[#38BDF8]">
-                      Question {currentIdx + 1} of {SPEED_CHALLENGE_QUESTIONS.length} â€¢ {currentQuestion.tag}
+                      Question {currentIdx + 1} of {SPEED_CHALLENGE_QUESTIONS.length} • {currentQuestion.tag}
                     </span>
                     <span className="font-mono-num">
                       {Math.round(((currentIdx + (selectedOption !== null ? 1 : 0)) / SPEED_CHALLENGE_QUESTIONS.length) * 100)}%
@@ -212,7 +212,7 @@ export default function SpeedChallenge({ onBookSpeedDemo }) {
                         <span className="font-semibold text-[#38BDF8] block mb-0.5">
                           {selectedOption === currentQuestion.answerIndex
                             ? 'Spot On! Starling Shortcut:'
-                            : 'Hereâ€™s the 3-Second Vedic Shortcut:'}
+                            : 'Here’s the 3-Second Vedic Shortcut:'}
                         </span>
                         <span className="text-[#94A3B8]">{currentQuestion.trick}</span>
                       </div>
@@ -248,13 +248,13 @@ export default function SpeedChallenge({ onBookSpeedDemo }) {
                       ? 'Genius Speed! 3/3 Mastered!'
                       : score === 2
                       ? 'Great Reflexes! 2/3 Correct'
-                      : `You Scored ${score}/3 â€” Imagine After 4 Weeks!`}
+                      : `You Scored ${score}/3 — Imagine After 4 Weeks!`}
                   </h3>
                   <p className="text-sm sm:text-base text-[#94A3B8] max-w-xl mx-auto mb-6">
                     Completed in <span className="font-mono-num font-bold text-[#38BDF8]">{secondsDisplay}s</span>.{' '}
                     {score === 3
-                      ? 'Your mental agility is sharpâ€”take it to competition level with our Abacus & Vedic Maths lab.'
-                      : 'With Starlingâ€™s Vedic & Abacus techniques, students solve problems like these in under 3 seconds without a pen.'}
+                      ? 'Your mental agility is sharp—take it to competition level with our Abacus & Vedic Maths lab.'
+                      : 'With Starling’s Vedic & Abacus techniques, students solve problems like these in under 3 seconds without a pen.'}
                   </p>
 
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -264,7 +264,7 @@ export default function SpeedChallenge({ onBookSpeedDemo }) {
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#38BDF8] px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_0_28px_rgba(37,99,235,0.5)] hover:brightness-110 transition-all cursor-pointer"
                     >
                       <Sparkles className="h-4 w-4" />
-                      <span>Unlock Full Speed Potential â€” Book Demo</span>
+                      <span>Unlock Full Speed Potential — Book Demo</span>
                     </button>
 
                     <button
@@ -285,4 +285,3 @@ export default function SpeedChallenge({ onBookSpeedDemo }) {
     </section>
   );
 }
-

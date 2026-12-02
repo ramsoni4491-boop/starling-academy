@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { CAMPUS_TOUR_PHOTOS } from './academyData';
@@ -60,7 +60,7 @@ export default function CampusTour() {
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#060913]">
                 <img
                   src={item.src}
-                  alt={`${item.title} â€” ${item.subtitle}`}
+                  alt={`${item.title} — ${item.subtitle}`}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -112,7 +112,7 @@ export default function CampusTour() {
               <div className="relative aspect-[4/3] w-full bg-[#060913]">
                 <img
                   src={activePhoto.src}
-                  alt={`${activePhoto.title} â€” ${activePhoto.subtitle}`}
+                  alt={`${activePhoto.title} — ${activePhoto.subtitle}`}
                   className="h-full w-full object-contain"
                 />
 
@@ -159,4 +159,3 @@ export default function CampusTour() {
     </section>
   );
 }
-

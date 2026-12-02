@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowRight, Phone, MessageCircle } from 'lucide-react';
 import {
@@ -41,7 +41,7 @@ export default function Navbar({ onBookDemo }) {
         {/* Slim Header Quick-Call & WhatsApp Strip (Desktop/Tablet) */}
         <div className="hidden sm:flex items-center justify-between gap-4 px-6 py-1.5 border-b border-slate-800/70 text-[11px] text-[#94A3B8]">
           <span className="truncate">
-            Visnagar â€¢ Sanskruti S-Square, Mehsana Cross Road
+            Visnagar • Sanskruti S-Square, Mehsana Cross Road
           </span>
           <div className="flex items-center gap-4 shrink-0">
             <a
@@ -89,7 +89,7 @@ export default function Navbar({ onBookDemo }) {
                 Starling Education Academy
               </span>
               <span className="block text-[11px] font-medium text-[#94A3B8] tracking-wide whitespace-nowrap">
-                Visnagar â€¢ Cognitive &amp; Academic Lab
+                Visnagar • Cognitive &amp; Academic Lab
               </span>
             </div>
           </a>
@@ -200,4 +200,3 @@ export default function Navbar({ onBookDemo }) {
     </header>
   );
 }
-

@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Atom,
@@ -291,10 +291,10 @@ function MathsScene({ onReact }) {
   const [activeToken, setActiveToken] = useState(null);
 
   const mathTokens = [
-    { id: 'pi', label: 'Ï€', x: '7%', y: '10%', color: 'text-[#38BDF8] border-sky-400/45 bg-sky-500/15', note: 'Ï€ â‰ˆ 3.14159 â€¢ Circle Geometry' },
-    { id: 'sigma', label: 'Î£', x: '80%', y: '10%', color: 'text-[#F59E0B] border-amber-400/45 bg-amber-500/15', note: 'Î£ Summation & Series Patterns' },
-    { id: 'sqrt', label: 'âˆš', x: '7%', y: '70%', color: 'text-[#10B981] border-emerald-400/45 bg-emerald-500/15', note: 'âˆš Square Roots in 3 Seconds' },
-    { id: 'ops', label: 'Ã— Ã·', x: '74%', y: '70%', color: 'text-violet-300 border-violet-400/45 bg-violet-500/15', note: 'Vedic Ã— Ã· Speed Multiplication' },
+    { id: 'pi', label: 'π', x: '7%', y: '10%', color: 'text-[#38BDF8] border-sky-400/45 bg-sky-500/15', note: 'π ≈ 3.14159 • Circle Geometry' },
+    { id: 'sigma', label: 'Σ', x: '80%', y: '10%', color: 'text-[#F59E0B] border-amber-400/45 bg-amber-500/15', note: 'Σ Summation & Series Patterns' },
+    { id: 'sqrt', label: '√', x: '7%', y: '70%', color: 'text-[#10B981] border-emerald-400/45 bg-emerald-500/15', note: '√ Square Roots in 3 Seconds' },
+    { id: 'ops', label: '× ÷', x: '74%', y: '70%', color: 'text-violet-300 border-violet-400/45 bg-violet-500/15', note: 'Vedic × ÷ Speed Multiplication' },
   ];
 
   return (
@@ -415,7 +415,7 @@ function SocialScienceScene({ onReact }) {
   const pins = [
     { id: 'visnagar', label: 'Visnagar Lab', x: '10%', y: '14%', note: 'Local Geography & Map Skills' },
     { id: 'civics', label: 'Civics & Law', x: '62%', y: '14%', note: 'Indian Constitution & Governance' },
-    { id: 'history', label: '1857â€“1947', x: '62%', y: '72%', note: 'Visual History Timeline Mapping' },
+    { id: 'history', label: '1857–1947', x: '62%', y: '72%', note: 'Visual History Timeline Mapping' },
   ];
 
   return (
@@ -525,7 +525,7 @@ function EnglishScene({ onReact }) {
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            onReact('â€œFluency First!â€ â€” Hesitation-Free Speaking');
+            onReact('“Fluency First!” — Hesitation-Free Speaking');
           }}
           animate={{ y: [0, -5, 0] }}
           whileHover={{ scale: 1.07 }}
@@ -533,9 +533,9 @@ function EnglishScene({ onReact }) {
           transition={{ duration: 3.1, repeat: Infinity, ease: 'easeInOut' }}
           className="relative rounded-2xl rounded-bl-sm bg-emerald-500/15 border border-emerald-400/45 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-semibold text-emerald-200 shadow-[0_0_20px_rgba(16,185,129,0.2)] cursor-pointer whitespace-nowrap"
         >
-          <span className="font-display text-sm text-[#10B981] mr-0.5">â€œ</span>
+          <span className="font-display text-sm text-[#10B981] mr-0.5">“</span>
           Speak Clearly
-          <span className="font-display text-sm text-[#10B981] ml-0.5">â€</span>
+          <span className="font-display text-sm text-[#10B981] ml-0.5">”</span>
         </motion.button>
 
         <motion.button
@@ -705,7 +705,7 @@ export default function SubjectFloatingStage({ activeSubject, onSelectSubject })
         })}
       </div>
 
-      {/* Floating Graphics Stage (Fixed Height â€” Zero Layout Shift) */}
+      {/* Floating Graphics Stage (Fixed Height — Zero Layout Shift) */}
       <div className="relative h-[220px] sm:h-[240px] w-full rounded-2xl bg-[#0B1120]/95 border border-slate-800/90 overflow-hidden mb-3.5">
         {/* Ambient Subject Gradient + Subtle Grid */}
         <div
@@ -783,4 +783,3 @@ export default function SubjectFloatingStage({ activeSubject, onSelectSubject })
     </div>
   );
 }
-

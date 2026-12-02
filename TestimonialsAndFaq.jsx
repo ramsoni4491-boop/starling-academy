@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star, ChevronDown, Quote, HelpCircle } from 'lucide-react';
 import { TESTIMONIALS, FAQS } from './academyData';
@@ -53,7 +53,7 @@ export default function TestimonialsAndFaq() {
                 </div>
 
                 <p className="text-sm text-[#F8FAFC]/90 leading-relaxed mb-5">
-                  â€œ{item.quote}â€
+                  “{item.quote}”
                 </p>
               </div>
 
@@ -134,4 +134,3 @@ export default function TestimonialsAndFaq() {
     </section>
   );
 }
-

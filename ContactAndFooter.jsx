@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   MapPin,
@@ -22,9 +22,9 @@ import {
 } from './academyData';
 
 const BATCH_TIMINGS = [
-  'Morning (8:00 AM â€“ 12:00 PM)',
-  'Afternoon (2:00 PM â€“ 5:00 PM)',
-  'Evening (5:00 PM â€“ 8:00 PM)',
+  'Morning (8:00 AM – 12:00 PM)',
+  'Afternoon (2:00 PM – 5:00 PM)',
+  'Evening (5:00 PM – 8:00 PM)',
   'Flexible / Need Guidance',
 ];
 
@@ -56,7 +56,7 @@ export default function ContactAndFooter({ selectedProgram, onProgramChange }) {
 
   const buildWhatsAppUrl = () => {
     const lines = [
-      'New Free Demo Booking â€” Starling Education Academy',
+      'New Free Demo Booking — Starling Education Academy',
       `Name: ${formData.name.trim() || 'Not specified'}`,
       `Class / Age: ${formData.classOrAge.trim() || 'Not specified'}`,
       `Mobile: ${formData.phone.trim() || 'Not specified'}`,
@@ -103,7 +103,7 @@ export default function ContactAndFooter({ selectedProgram, onProgramChange }) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `New Free Demo Booking â€” ${formData.name} (${activeProgram})`,
+          subject: `New Free Demo Booking — ${formData.name} (${activeProgram})`,
           from_name: 'Starling Education Academy Website',
           ...formData,
           program: activeProgram,
@@ -183,7 +183,7 @@ export default function ContactAndFooter({ selectedProgram, onProgramChange }) {
                       Operating Hours
                     </p>
                     <p className="text-sm font-semibold text-[#F8FAFC]">
-                      Monâ€“Sat: 8:00 AM â€“ 8:00 PM
+                      Mon–Sat: 8:00 AM – 8:00 PM
                     </p>
                   </div>
                 </div>
@@ -235,7 +235,7 @@ export default function ContactAndFooter({ selectedProgram, onProgramChange }) {
               {/* Embedded Interactive Google Maps Iframe */}
               <div className="rounded-2xl overflow-hidden border border-slate-800 bg-[#0B1120]">
                 <iframe
-                  title="Starling Education Academy â€” Sanskruti S-Square, Visnagar"
+                  title="Starling Education Academy — Sanskruti S-Square, Visnagar"
                   src="https://maps.google.com/maps?q=Sanskruti%20S-Square%2C%20Mehsana%20Cross%20Road%2C%20Visnagar%2C%20Gujarat&t=&z=16&ie=UTF8&iwloc=&output=embed"
                   className="w-full h-64 sm:h-72 border-0"
                   loading="lazy"
@@ -401,7 +401,7 @@ export default function ContactAndFooter({ selectedProgram, onProgramChange }) {
                           className="inline-flex items-center gap-1.5 font-semibold text-[#10B981] underline underline-offset-2 hover:text-emerald-300"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />
-                          <span>Click here if WhatsApp didnâ€™t open automatically</span>
+                          <span>Click here if WhatsApp didn’t open automatically</span>
                         </a>
                       )}
                     </div>
@@ -449,7 +449,7 @@ export default function ContactAndFooter({ selectedProgram, onProgramChange }) {
                   Starling Education Academy
                 </p>
                 <p className="text-xs text-[#38BDF8] mt-0.5">
-                  CBSE &amp; GSEB Excellence (Nursery to Class 10) â€¢ Abacus &amp; Vedic Maths â€¢ Brain Development â€¢ Spoken English
+                  CBSE &amp; GSEB Excellence (Nursery to Class 10) • Abacus &amp; Vedic Maths • Brain Development • Spoken English
                 </p>
                 <p className="text-xs text-[#94A3B8] mt-1">
                   SF-001/002, Sanskruti S-Square, Mehsana Cross Road, Visnagar, Gujarat 384315
@@ -496,7 +496,7 @@ export default function ContactAndFooter({ selectedProgram, onProgramChange }) {
           </div>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-6 text-xs text-[#94A3B8]">
-            <p>Â© 2026 Starling Education Academy, Visnagar. All rights reserved.</p>
+            <p>© 2026 Starling Education Academy, Visnagar. All rights reserved.</p>
             <div className="inline-flex items-center gap-1.5 text-[#38BDF8] font-medium">
               <AtSign className="h-3.5 w-3.5" />
               <span>ramsoni4491</span>
@@ -507,4 +507,3 @@ export default function ContactAndFooter({ selectedProgram, onProgramChange }) {
     </>
   );
 }
-

@@ -1,4 +1,4 @@
-﻿import logoImg from './logo.png';
+import logoImg from './logo.png';
 import logo2Img from './logo2.png';
 
 export default function DualLogoLockup({

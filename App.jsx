@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import Navbar from './Navbar';
 import HeroSection from './HeroSection';
 import AdvantageBento from './AdvantageBento';
@@ -59,4 +59,3 @@ export default function App() {
     </div>
   );
 }
-

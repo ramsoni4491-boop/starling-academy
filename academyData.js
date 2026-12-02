@@ -1,4 +1,4 @@
-﻿import campusImage1 from './image-1.jpg';
+import campusImage1 from './image-1.jpg';
 import campusImage2 from './image-2.jpg';
 import campusImage3 from './image-3.jpg';
 import campusImage4 from './image-4.jpg';
@@ -77,9 +77,9 @@ export const PROGRAM_CATEGORIES = [
 export const PROGRAMS = [
   {
     id: 'school-tuition',
-    title: 'School Tuition (Nursery to Class 10 â€“ CBSE & GSEB)',
+    title: 'School Tuition (Nursery to Class 10 – CBSE & GSEB)',
     category: 'School Academics (Up to Class 10)',
-    badge: 'Nursery â€“ Class 10',
+    badge: 'Nursery – Class 10',
     accent: 'sky',
     description:
       'Complete English-medium guidance across Science, Mathematics, English Grammar, and Social Science.',
@@ -93,7 +93,7 @@ export const PROGRAMS = [
     id: 'abacus',
     title: 'Abacus & Mental Arithmetic',
     category: 'Abacus & Vedic Maths',
-    badge: 'Ages 5 â€“ 14 Years',
+    badge: 'Ages 5 – 14 Years',
     accent: 'amber',
     description:
       'Builds photographic number visualization, concentration, and bilateral brain coordination.',
@@ -107,21 +107,21 @@ export const PROGRAMS = [
     id: 'vedic-maths',
     title: 'Vedic Maths & Speed Calculation',
     category: 'Abacus & Vedic Maths',
-    badge: 'Class 4 â€“ 10 & Competitive',
+    badge: 'Class 4 – 10 & Competitive',
     accent: 'amber',
     description:
       'High-speed mental calculation shortcuts that eliminate exam math fear and boost accuracy.',
     outcomes: [
       'Multiply, square, and divide multi-digit numbers in seconds',
       'Instant cross-checking tricks to prevent silly exam mistakes',
-      'Saves 15â€“20 minutes in school & Olympiad math papers',
+      'Saves 15–20 minutes in school & Olympiad math papers',
     ],
   },
   {
     id: 'brain-dev',
     title: 'Brain Development Program',
     category: 'Brain & Spoken English',
-    badge: 'Ages 6 â€“ 16 Years',
+    badge: 'Ages 6 – 16 Years',
     accent: 'sky',
     description:
       'Structured cognitive exercises sharpening focus, memory retention, logic, and problem-solving speed.',
@@ -151,18 +151,18 @@ export const SPEED_CHALLENGE_QUESTIONS = [
   {
     id: 1,
     tag: 'Vedic Nikhilam Base-100',
-    prompt: 'Calculate 98 Ã— 97 mentally in under 10 seconds:',
+    prompt: 'Calculate 98 × 97 mentally in under 10 seconds:',
     options: ['9,506', '9,406', '9,516', '9,604'],
     answerIndex: 0,
-    trick: '98 is -2 from 100, 97 is -3 from 100. Left: 98 âˆ’ 3 = 95. Right: (âˆ’2)Ã—(âˆ’3) = 06 â†’ 9,506!',
+    trick: '98 is -2 from 100, 97 is -3 from 100. Left: 98 − 3 = 95. Right: (−2)×(−3) = 06 → 9,506!',
   },
   {
     id: 2,
     tag: 'Vedic Ekadhikena Squaring',
-    prompt: 'What is 85Â² using the instant ending-in-5 shortcut?',
+    prompt: 'What is 85² using the instant ending-in-5 shortcut?',
     options: ['6,825', '7,225', '7,025', '8,225'],
     answerIndex: 1,
-    trick: 'Multiply 8 by next digit (8 Ã— 9 = 72) and append 25 â†’ 7,225!',
+    trick: 'Multiply 8 by next digit (8 × 9 = 72) and append 25 → 7,225!',
   },
   {
     id: 3,
@@ -170,7 +170,7 @@ export const SPEED_CHALLENGE_QUESTIONS = [
     prompt: 'Spot the next number in the sequence: 3, 8, 15, 24, 35, ___',
     options: ['46', '48', '49', '52'],
     answerIndex: 1,
-    trick: 'Differences grow by +2 each step (+5, +7, +9, +11, +13), or nÂ²âˆ’1: 7Â² âˆ’ 1 = 48!',
+    trick: 'Differences grow by +2 each step (+5, +7, +9, +11, +13), or n²−1: 7² − 1 = 48!',
   },
 ];
 
@@ -215,7 +215,7 @@ export const CAMPUS_TOUR_PHOTOS = [
     src: campusImage6,
     title: 'Happy, Confident Young Learners',
     subtitle:
-      'Students smiling in front of the Starling wallâ€”where joyful learning builds lasting self-confidence.',
+      'Students smiling in front of the Starling wall—where joyful learning builds lasting self-confidence.',
   },
   {
     id: 'image-7',
@@ -246,28 +246,28 @@ export const TRANSFORMATION_STEPS = [
     title: 'Free Diagnostic & Demo Session',
     description:
       'Students experience a live interactive concept or speed-math class while mentors assess foundational gaps, focus span, and board readiness.',
-    badge: 'Day 1 â€¢ Zero Obligation',
+    badge: 'Day 1 • Zero Obligation',
   },
   {
     step: '02',
     title: 'Personalized Academic + Skill Blueprint',
     description:
       'We pair the right CBSE/GSEB subject batch with optional Abacus, Vedic Maths, Brain Development, or Spoken English tracks tailored to their pace.',
-    badge: 'Week 1 â€¢ Custom Roadmap',
+    badge: 'Week 1 • Custom Roadmap',
   },
   {
     step: '03',
     title: 'Weekly Practice Loop & Measurable Growth',
     description:
       'Our 45-minute daily home study system, weekly chapter tests, and parent-teacher sign-offs turn steady habits into visible marks and confidence.',
-    badge: 'Ongoing â€¢ Proven Results',
+    badge: 'Ongoing • Proven Results',
   },
 ];
 
 export const TESTIMONIALS = [
   {
     name: 'Hetalben Patel',
-    role: 'Mother of Aarav (Class 8, CBSE â€¢ Visnagar)',
+    role: 'Mother of Aarav (Class 8, CBSE • Visnagar)',
     quote:
       'Before joining Starling, my son feared Maths word problems and rushed through tests. Within three months of concept classes and Vedic Maths, his accuracy jumped from 68% to 91%, and he follows his 45-minute study routine on his own.',
     outcome: '+23% Maths Score Jump',
@@ -276,12 +276,12 @@ export const TESTIMONIALS = [
     name: 'Krunal Chaudhary',
     role: 'Father of Diya (Class 5, GSEB English Medium)',
     quote:
-      'The Abacus and Brain Development batch transformed Diyaâ€™s concentration. She calculates faster than a calculator and actually looks forward to evening classes at Sanskruti S-Square.',
+      'The Abacus and Brain Development batch transformed Diya’s concentration. She calculates faster than a calculator and actually looks forward to evening classes at Sanskruti S-Square.',
     outcome: '3x Faster Mental Calculation',
   },
   {
     name: 'Riya Prajapati',
-    role: 'College Final Year â€¢ Spoken English & C2C Batch',
+    role: 'College Final Year • Spoken English & C2C Batch',
     quote:
       'I understood English grammar in school, but always froze during interviews. The practical speaking drills, group discussions, and body-language feedback here gave me the confidence to clear my first campus placement.',
     outcome: 'Cleared First Campus Interview',
@@ -297,7 +297,7 @@ export const FAQS = [
   {
     question: 'Can a student join only Abacus, Vedic Maths, Brain Development, or Spoken English without school tuition?',
     answer:
-      'Absolutely! While many school students combine academics with cognitive skill tracks, every skill programâ€”Abacus, Vedic Maths, Brain Development, and Spoken English & Campus-to-Corporateâ€”is open as a standalone course.',
+      'Absolutely! While many school students combine academics with cognitive skill tracks, every skill program—Abacus, Vedic Maths, Brain Development, and Spoken English & Campus-to-Corporate—is open as a standalone course.',
   },
   {
     question: 'How do you support students who are currently weak or hesitant in Maths, Science, or English?',
@@ -312,7 +312,7 @@ export const FAQS = [
   {
     question: 'What are the batch timings and exact campus location in Visnagar?',
     answer:
-      'Our academy is open Monday to Saturday from 8:00 AM to 8:00 PM at SF-001/002, Sanskruti S-Square, Mehsana Cross Road, Visnagar, Gujarat 384315â€”with morning, afternoon, and evening batches to fit school and college schedules.',
+      'Our academy is open Monday to Saturday from 8:00 AM to 8:00 PM at SF-001/002, Sanskruti S-Square, Mehsana Cross Road, Visnagar, Gujarat 384315—with morning, afternoon, and evening batches to fit school and college schedules.',
   },
 ];
 
@@ -347,7 +347,7 @@ export const SUBJECT_LAB_TABS = [
     glowBg: 'from-amber-500/20 via-sky-500/10 to-blue-600/15',
     badgeClass: 'bg-amber-500/15 border-amber-400/40 text-[#F59E0B]',
     tagline: 'Coordinate Graphs, Geometry & Vedic Speed Calculations',
-    defaultHint: 'Tap symbols (Ï€, Î£, âˆš) or shapes for a speed burst!',
+    defaultHint: 'Tap symbols (π, Σ, √) or shapes for a speed burst!',
   },
   {
     id: 'social',
@@ -368,4 +368,3 @@ export const SUBJECT_LAB_TABS = [
     defaultHint: 'Tap speech bubbles or voice wave bars to bounce!',
   },
 ];
-
