@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import AdvantageBento from './components/AdvantageBento';
-import ProgramExplorer from './components/ProgramExplorer';
-import SpeedChallenge from './components/SpeedChallenge';
-import CampusTour from './components/CampusTour';
-import TransformationTimeline from './components/TransformationTimeline';
-import TestimonialsAndFaq from './components/TestimonialsAndFaq';
-import ContactAndFooter from './components/ContactAndFooter';
-import FloatingWhatsApp from './components/FloatingWhatsApp';
-import { PROGRAMS } from './data/academyData';
+﻿import { useState } from 'react';
+import Navbar from './Navbar';
+import HeroSection from './HeroSection';
+import AdvantageBento from './AdvantageBento';
+import ProgramExplorer from './ProgramExplorer';
+import SpeedChallenge from './SpeedChallenge';
+import CampusTour from './CampusTour';
+import TransformationTimeline from './TransformationTimeline';
+import TestimonialsAndFaq from './TestimonialsAndFaq';
+import ContactAndFooter from './ContactAndFooter';
+import FloatingWhatsApp from './FloatingWhatsApp';
+import { PROGRAMS } from './academyData';
 
 export default function App() {
   const [selectedProgram, setSelectedProgram] = useState(PROGRAMS[0].title);
@@ -59,3 +59,4 @@ export default function App() {
     </div>
   );
 }
+
