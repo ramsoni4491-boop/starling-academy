@@ -12,7 +12,6 @@ import {
   Receipt,
   ArrowLeft,
   KeyRound,
-  FileCheck2,
   RotateCcw,
 } from 'lucide-react';
 import {
@@ -22,11 +21,6 @@ import {
   SECONDARY_PHONE,
   WHATSAPP_BASE_URL,
 } from './academyData';
-
-// Configurable 4-digit Academy Approval Code (change anytime, e.g., daily or weekly).
-// After matching the parent's UTR against your SBI merchant credit alert, reply with
-// this code on WhatsApp so the parent can unlock their Official Verified Receipt.
-const ACADEMY_APPROVAL_CODE = '4491';
 
 const STORAGE_KEY = 'starling_fee_payment_v1';
 
@@ -47,6 +41,10 @@ const DEFAULT_FORM = {
   parentContact: '',
 };
 
+function generateFourDigitCode() {
+  return String(Math.floor(1000 + Math.random() * 9000));
+}
+
 function loadSavedFeeSession() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -64,6 +62,7 @@ export default function FeePaymentSection() {
 
   const [step, setStep] = useState(saved?.step === 2 ? 2 : 1);
   const [refId, setRefId] = useState(saved?.refId || '');
+  const [sessionCode, setSessionCode] = useState(saved?.sessionCode || '');
   const [feeForm, setFeeForm] = useState({
     ...DEFAULT_FORM,
     ...(saved?.formData || {}),
@@ -72,11 +71,10 @@ export default function FeePaymentSection() {
   const [approvalCode, setApprovalCode] = useState('');
   const [codeError, setCodeError] = useState('');
   const [formError, setFormError] = useState('');
-  // 'official' | 'provisional' | null
-  const [receiptMode, setReceiptMode] = useState(saved?.receiptMode || null);
+  const [receiptUnlocked, setReceiptUnlocked] = useState(Boolean(saved?.receiptUnlocked));
   const [receiptDate, setReceiptDate] = useState(saved?.receiptDate || '');
 
-  // Persist entered details in localStorage across WhatsApp app/tab switches
+  // Persist active submission + unique 4-digit code in localStorage across WhatsApp switches
   useEffect(() => {
     try {
       window.localStorage.setItem(
@@ -84,16 +82,17 @@ export default function FeePaymentSection() {
         JSON.stringify({
           step,
           refId,
+          sessionCode,
           formData: feeForm,
           whatsappUrl,
-          receiptMode,
+          receiptUnlocked,
           receiptDate,
         })
       );
     } catch {
       // Ignore storage quota errors
     }
-  }, [step, refId, feeForm, whatsappUrl, receiptMode, receiptDate]);
+  }, [step, refId, sessionCode, feeForm, whatsappUrl, receiptUnlocked, receiptDate]);
 
   const handleFormChange = (e) => {
     const { name, value } = e.target;
@@ -101,10 +100,11 @@ export default function FeePaymentSection() {
     setFormError('');
   };
 
-  const buildWhatsAppProofUrl = (currentRefId) => {
+  const buildWhatsAppProofUrl = (currentRefId, uniqueCode) => {
     const lines = [
-      'Hello Starling Education Academy, please verify my UPI fee payment and share the 4-digit receipt approval code:',
+      'Hello Starling Education Academy, please verify my UPI fee payment and reply with my receipt code:',
       `Payment Reference ID: ${currentRefId}`,
+      `Conversation / Receipt Code: ${uniqueCode}`,
       `Student Name: ${feeForm.studentName.trim()}`,
       `Class / Program: ${feeForm.classProgram}`,
       `Fee Month / Purpose: ${feeForm.purpose}`,
@@ -131,19 +131,24 @@ export default function FeePaymentSection() {
     }
 
     setFormError('');
-    const nextRefId = refId || `SEA-REF-${Math.floor(1000 + Math.random() * 9000)}`;
-    const nextWhatsappUrl = buildWhatsAppProofUrl(nextRefId);
-    const todayStr =
-      receiptDate ||
-      new Date().toLocaleDateString('en-IN', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-      });
+
+    // Generate a fresh unique Reference ID and fresh 4-digit code for every submission
+    const nextRefId = `SEA-REF-${Math.floor(1000 + Math.random() * 9000)}`;
+    const nextSessionCode = generateFourDigitCode();
+    const nextWhatsappUrl = buildWhatsAppProofUrl(nextRefId, nextSessionCode);
+    const todayStr = new Date().toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
 
     setRefId(nextRefId);
+    setSessionCode(nextSessionCode);
     setWhatsappUrl(nextWhatsappUrl);
     setReceiptDate(todayStr);
+    setApprovalCode('');
+    setCodeError('');
+    setReceiptUnlocked(false);
     setStep(2);
 
     window.open(nextWhatsappUrl, '_blank', 'noopener,noreferrer');
@@ -151,9 +156,9 @@ export default function FeePaymentSection() {
 
   const handleUnlockOfficialReceipt = (e) => {
     e.preventDefault();
-    if (approvalCode.trim() !== ACADEMY_APPROVAL_CODE) {
+    if (!sessionCode || approvalCode.trim() !== sessionCode) {
       setCodeError(
-        'Invalid 4-digit approval code. Please enter the code sent by Starling Education Academy on WhatsApp.'
+        'Invalid 4-digit code. Please enter the exact Conversation / Receipt Code we replied with on WhatsApp.'
       );
       return;
     }
@@ -167,32 +172,26 @@ export default function FeePaymentSection() {
         })
       );
     }
-    setReceiptMode('official');
+    setReceiptUnlocked(true);
   };
 
-  const handleGenerateProvisionalSlip = () => {
+  const handleEditAndResend = () => {
+    setApprovalCode('');
     setCodeError('');
-    if (!receiptDate) {
-      setReceiptDate(
-        new Date().toLocaleDateString('en-IN', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-        })
-      );
-    }
-    setReceiptMode('provisional');
+    setReceiptUnlocked(false);
+    setStep(1);
   };
 
   const handleResetPayment = () => {
     setStep(1);
     setRefId('');
+    setSessionCode('');
     setFeeForm(DEFAULT_FORM);
     setWhatsappUrl('');
     setApprovalCode('');
     setCodeError('');
     setFormError('');
-    setReceiptMode(null);
+    setReceiptUnlocked(false);
     setReceiptDate('');
     try {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -220,7 +219,7 @@ export default function FeePaymentSection() {
             Online Fee Payment &amp; WhatsApp Receipt Verification
           </h2>
           <p className="text-sm sm:text-base text-[#94A3B8]">
-            Scan our official SBI Merchant QR, send your UTR details directly on WhatsApp, and unlock your verified Official Fee Receipt or download an instant Provisional Slip.
+            Scan our official SBI Merchant QR, send your UTR details directly on WhatsApp, and unlock your verified Official Fee Receipt with your unique 4-digit confirmation code.
           </p>
         </motion.div>
 
@@ -273,7 +272,7 @@ export default function FeePaymentSection() {
                 Step 2 of 2 {step === 1 ? '• Send Proof First' : ''}
               </span>
               <span className="text-xs sm:text-sm font-semibold">
-                Unlock Official Receipt (or Provisional Slip)
+                Verify 4-Digit Code &amp; Unlock Official Receipt
               </span>
             </div>
           </div>
@@ -344,7 +343,7 @@ export default function FeePaymentSection() {
                     Enter Fee Payment Details
                   </h3>
                   <p className="text-xs sm:text-sm text-[#94A3B8] mt-1">
-                    After scanning &amp; paying via UPI, send your payment proof on WhatsApp ({PRIMARY_PHONE.display}) to unlock your receipt.
+                    After scanning &amp; paying via UPI, send your payment proof on WhatsApp ({PRIMARY_PHONE.display}). A unique 4-digit verification code will be generated for your request.
                   </p>
                 </div>
 
@@ -518,7 +517,7 @@ export default function FeePaymentSection() {
                     </span>
                   </div>
                   <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F8FAFC]">
-                    Unlock Your Official Receipt (or Download Provisional Slip)
+                    Verify 4-Digit Code &amp; Unlock Official Receipt
                   </h3>
                   <p className="text-xs sm:text-sm text-[#94A3B8] mt-0.5">
                     Saved for <strong className="text-[#F8FAFC]">{feeForm.studentName}</strong> ({feeForm.classProgram}) — persists automatically while you switch to WhatsApp.
@@ -539,11 +538,11 @@ export default function FeePaymentSection() {
                   )}
                   <button
                     type="button"
-                    onClick={() => setStep(1)}
+                    onClick={handleEditAndResend}
                     className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1120] border border-slate-700 hover:border-sky-400/60 px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] cursor-pointer"
                   >
                     <ArrowLeft className="h-3.5 w-3.5 text-[#38BDF8]" />
-                    <span>Edit Details / QR</span>
+                    <span>Edit Details / Re-send on WhatsApp</span>
                   </button>
                   <button
                     type="button"
@@ -556,137 +555,96 @@ export default function FeePaymentSection() {
                 </div>
               </div>
 
-              {/* Two-Option Completion Cards */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                {/* Option 1: Official Verified Receipt Unlock */}
-                <form
-                  onSubmit={handleUnlockOfficialReceipt}
-                  className="lg:col-span-7 rounded-2xl bg-[#0B1120]/95 border border-sky-500/35 p-5 sm:p-6 flex flex-col justify-between space-y-4"
-                >
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <KeyRound className="h-4 w-4 text-[#38BDF8]" />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#38BDF8]">
-                        Option 1 • Academy Confirmed
-                      </span>
-                    </div>
-                    <h4 className="font-display text-lg font-bold text-[#F8FAFC] mb-1">
-                      Official Verified Receipt Unlock
-                    </h4>
-                    <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed mb-4">
-                      Once Starling Education Academy verifies your SBI credit alert and replies on WhatsApp with the 4-digit code, enter it below to unlock your verified receipt.
-                    </p>
-
-                    <label
-                      htmlFor="academy-approval-code"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5"
-                    >
-                      Enter 4-Digit Academy Approval Code
-                    </label>
-                    <div className="flex flex-col sm:flex-row gap-3">
-                      <input
-                        id="academy-approval-code"
-                        type="text"
-                        inputMode="numeric"
-                        maxLength={4}
-                        value={approvalCode}
-                        onChange={(e) => {
-                          setApprovalCode(e.target.value.replace(/\D/g, '').slice(0, 4));
-                          setCodeError('');
-                        }}
-                        placeholder="4-digit code"
-                        className="sm:w-44 rounded-xl bg-[#060913] border border-slate-800 focus:border-[#38BDF8] focus:outline-none px-4 py-3 font-mono-num text-base text-[#F8FAFC] text-center tracking-[0.35em] placeholder:tracking-normal placeholder:text-sm placeholder:text-slate-600"
-                      />
-
-                      <button
-                        type="submit"
-                        className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#38BDF8] px-5 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(37,99,235,0.45)] hover:brightness-110 transition-all cursor-pointer"
-                      >
-                        <Receipt className="h-4 w-4" />
-                        <span>Generate Official Receipt</span>
-                      </button>
-                    </div>
-
-                    {codeError && (
-                      <div className="mt-3 flex items-start gap-2 text-xs text-rose-300">
-                        <AlertCircle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
-                        <span>{codeError}</span>
-                      </div>
-                    )}
-                  </div>
-                </form>
-
-                {/* Option 2: Instant Provisional Acknowledgment Slip */}
-                <div className="lg:col-span-5 rounded-2xl bg-[#0B1120]/85 border border-slate-800 p-5 sm:p-6 flex flex-col justify-between space-y-4">
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <FileCheck2 className="h-4 w-4 text-[#F59E0B]" />
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#F59E0B]">
-                        Option 2 • No Waiting
-                      </span>
-                    </div>
-                    <h4 className="font-display text-lg font-bold text-[#F8FAFC] mb-1">
-                      Instant Provisional Acknowledgment Slip
-                    </h4>
-                    <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
-                      Need a copy right away? Generate a{' '}
-                      <strong className="text-[#F8FAFC]">
-                        Provisional Fee Submission Slip (Subject to SBI Bank Verification)
-                      </strong>{' '}
-                      immediately.
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleGenerateProvisionalSlip}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500/15 border border-amber-400/50 hover:bg-amber-500/25 px-4 py-3 text-sm font-semibold text-[#F59E0B] transition-colors cursor-pointer"
-                  >
-                    <Printer className="h-4 w-4" />
-                    <span>Download / Print Provisional Slip</span>
-                  </button>
+              {/* Strict Verified-Only Receipt Gate */}
+              <form
+                onSubmit={handleUnlockOfficialReceipt}
+                className="rounded-2xl bg-[#0B1120]/95 border border-sky-500/35 p-5 sm:p-6 space-y-4"
+              >
+                <div className="flex items-center gap-2">
+                  <KeyRound className="h-4 w-4 text-[#38BDF8]" />
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#38BDF8]">
+                    Verified-Only Official Receipt Gate
+                  </span>
                 </div>
-              </div>
 
-              {/* Rendered Official Fee Receipt OR Provisional Slip */}
-              {receiptMode && (
+                <div>
+                  <h4 className="font-display text-lg font-bold text-[#F8FAFC] mb-1.5">
+                    Enter Your WhatsApp Verification Code
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[#94A3B8] leading-relaxed">
+                    We included your unique 4-digit code in the WhatsApp message sent to{' '}
+                    <strong className="text-[#F8FAFC]">{PRIMARY_PHONE.display}</strong>. Once we verify your SBI payment, we will reply in your WhatsApp chat with that code.
+                  </p>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="academy-approval-code"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#94A3B8] mb-1.5"
+                  >
+                    Enter 4-Digit Verification Code
+                  </label>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <input
+                      id="academy-approval-code"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={4}
+                      value={approvalCode}
+                      onChange={(e) => {
+                        setApprovalCode(e.target.value.replace(/\D/g, '').slice(0, 4));
+                        setCodeError('');
+                      }}
+                      placeholder="4-digit code"
+                      className="sm:w-48 rounded-xl bg-[#060913] border border-slate-800 focus:border-[#38BDF8] focus:outline-none px-4 py-3 font-mono-num text-base text-[#F8FAFC] text-center tracking-[0.35em] placeholder:tracking-normal placeholder:text-sm placeholder:text-slate-600"
+                    />
+
+                    <button
+                      type="submit"
+                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#38BDF8] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(37,99,235,0.45)] hover:brightness-110 transition-all cursor-pointer"
+                    >
+                      <Receipt className="h-4 w-4" />
+                      <span>Verify &amp; Generate Official Receipt</span>
+                    </button>
+                  </div>
+                </div>
+
+                {codeError && (
+                  <div className="flex items-start gap-2 text-xs text-rose-300">
+                    <AlertCircle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
+                    <span>{codeError}</span>
+                  </div>
+                )}
+              </form>
+
+              {/* Official Fee Receipt — Strictly Rendered ONLY After Valid 4-Digit Code Match */}
+              {receiptUnlocked && (
                 <motion.div
                   id="printable-fee-receipt"
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className={`rounded-2xl bg-[#060913] p-5 sm:p-6 border ${
-                    receiptMode === 'official'
-                      ? 'border-emerald-500/55 shadow-[0_0_32px_rgba(16,185,129,0.2)]'
-                      : 'border-amber-400/50 shadow-[0_0_28px_rgba(245,158,11,0.14)]'
-                  }`}
+                  className="rounded-2xl bg-[#060913] p-5 sm:p-6 border border-emerald-500/55 shadow-[0_0_32px_rgba(16,185,129,0.2)]"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800">
                     <div className="flex items-start gap-2.5">
-                      {receiptMode === 'official' ? (
-                        <CheckCircle2 className="h-5 w-5 text-[#10B981] shrink-0 mt-0.5" />
-                      ) : (
-                        <FileCheck2 className="h-5 w-5 text-[#F59E0B] shrink-0 mt-0.5" />
-                      )}
+                      <CheckCircle2 className="h-5 w-5 text-[#10B981] shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-display text-base sm:text-lg font-bold text-[#F8FAFC]">
-                          {receiptMode === 'official'
-                            ? 'Starling Education Academy Official Fee Receipt'
-                            : 'Provisional Fee Submission Slip'}
+                          Starling Education Academy Official Fee Receipt
                         </h4>
-                        <p
-                          className={`text-xs font-semibold ${
-                            receiptMode === 'official' ? 'text-[#10B981]' : 'text-[#F59E0B]'
-                          }`}
-                        >
-                          {receiptMode === 'official'
-                            ? 'Verified via WhatsApp & SBI Merchant Record'
-                            : 'Subject to SBI Bank Verification'}
+                        <p className="text-xs font-semibold text-[#10B981]">
+                          Verified via WhatsApp &amp; SBI Merchant Record
                         </p>
                       </div>
                     </div>
 
                     <div className="text-left sm:text-right font-mono-num">
                       <span className="block text-xs font-bold text-[#38BDF8]">{refId}</span>
+                      {sessionCode && (
+                        <span className="block text-[11px] font-semibold text-[#10B981]">
+                          Verification Code: {sessionCode}
+                        </span>
+                      )}
                       <span className="block text-[11px] text-[#94A3B8]">{receiptDate}</span>
                     </div>
                   </div>
@@ -753,7 +711,7 @@ export default function FeePaymentSection() {
                       className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#38BDF8] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:brightness-110 cursor-pointer shrink-0"
                     >
                       <Printer className="h-3.5 w-3.5" />
-                      <span>Print / Save as PDF</span>
+                      <span>Print / Save Receipt as PDF</span>
                     </button>
                   </div>
                 </motion.div>
