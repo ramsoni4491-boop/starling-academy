@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import Navbar from './Navbar';
 import HeroSection from './HeroSection';
+import MissionVisionSection from './MissionVisionSection';
 import AdvantageBento from './AdvantageBento';
 import ProgramExplorer from './ProgramExplorer';
+import StudyNotesSection from './StudyNotesSection';
 import SpeedChallenge from './SpeedChallenge';
+import FeePaymentSection from './FeePaymentSection';
 import CampusTour from './CampusTour';
 import TransformationTimeline from './TransformationTimeline';
 import TestimonialsAndFaq from './TestimonialsAndFaq';
@@ -43,9 +46,12 @@ export default function App() {
           onBookDemo={() => scrollToSection('#contact')}
           onScrollToChallenge={() => scrollToSection('#speed-challenge')}
         />
+        <MissionVisionSection />
         <AdvantageBento />
         <ProgramExplorer onSelectProgram={handleSelectProgram} />
+        <StudyNotesSection />
         <SpeedChallenge onBookSpeedDemo={handleBookSpeedDemo} />
+        <FeePaymentSection />
         <CampusTour />
         <TransformationTimeline />
         <TestimonialsAndFaq />

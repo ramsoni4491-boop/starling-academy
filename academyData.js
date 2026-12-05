@@ -9,12 +9,74 @@ import campusImage8 from './image-8.jpg';
 import campusImage9 from './image-9.jpg';
 
 export const NAV_LINKS = [
-  { label: 'The Starling Lab', href: '#starling-lab' },
+  { label: 'Home', href: '#hero' },
+  { label: 'Mission & Vision', href: '#mission-vision' },
   { label: 'Programs', href: '#programs' },
-  { label: 'Speed Challenge', href: '#speed-challenge' },
+  { label: 'Study Notes', href: '#study-notes', badge: 'Free PDFs' },
+  { label: 'Pay Fees Online', href: '#fee-payment', hasLock: true },
   { label: 'Campus Tour', href: '#campus-tour' },
-  { label: 'Location & Contact', href: '#contact' },
+  { label: 'Contact', href: '#contact' },
 ];
+
+export const MISSION_VISION_DATA = {
+  sinceBadge: 'Operating in Visnagar Since 2016',
+  mission:
+    'To replace rote memorization with deep conceptual clarity, visual STEM learning, and disciplined daily self-study habits—empowering every child in Visnagar to think independently and excel in CBSE & GSEB board exams.',
+  vision:
+    'To nurture confident, articulate, and future-ready learners by uniting strong school academics (Nursery–Class 10) with cognitive brain training, speed mathematics, and real-world English communication.',
+  pillars: [
+    {
+      id: 'concept',
+      title: 'Concept-First Pedagogy',
+      description: 'Visual & practical clarity over cramming—building real understanding across Science, Maths, SST & Grammar.',
+    },
+    {
+      id: 'loop',
+      title: '45-Minute Daily Home Study Loop',
+      description: 'Structured daily self-reading & worksheet accountability with parent-teacher sign-offs.',
+    },
+    {
+      id: 'mentorship',
+      title: 'Small-Batch Personal Mentorship',
+      description: 'Individual attention for every student with regular diagnostic checks and instant doubt clearing.',
+    },
+    {
+      id: 'holistic',
+      title: 'Holistic Skill Integration',
+      description: 'School Academics + Abacus & Vedic Maths + Brain Development + Spoken English under one roof.',
+    },
+  ],
+};
+
+export const STUDY_NOTE_STANDARDS = [
+  'All Standards',
+  '3rd Std',
+  '5th Std',
+  '8th Std',
+  '9th Std',
+  '10th Std',
+];
+
+export const STUDY_NOTE_SUBJECTS = [
+  'All Subjects',
+  'Science',
+  'Social Science',
+  'Mathematics',
+  'English Grammar',
+  'Abacus & Vedic Maths',
+];
+
+export const FEE_PROGRAM_OPTIONS = [
+  'School Tuition (Nursery – Class 5 • CBSE/GSEB)',
+  'School Tuition (Class 6 – Class 8 • CBSE/GSEB)',
+  'School Tuition (Class 9 – Class 10 • CBSE/GSEB)',
+  'Abacus & Mental Arithmetic',
+  'Vedic Maths & Speed Calculation',
+  'Brain Development Program',
+  'Spoken English & Campus-to-Corporate',
+];
+
+export const SBI_UPI_ID = 'starlingeducationacademy@sbi';
 
 export const HERO_STATS = [
   { label: 'CBSE & GSEB Aligned', accent: 'sky' },

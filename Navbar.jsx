@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowRight, Phone, MessageCircle } from 'lucide-react';
+import { Menu, X, ArrowRight, Phone, MessageCircle, Lock } from 'lucide-react';
 import {
   NAV_LINKS,
   PRIMARY_PHONE,
@@ -29,19 +29,19 @@ export default function Navbar({ onBookDemo }) {
   };
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <header className="fixed top-0 inset-x-0 z-50 px-2.5 sm:px-5 pt-2.5 sm:pt-3.5 pointer-events-none">
       <nav
         aria-label="Primary Navigation"
-        className={`mx-auto max-w-7xl rounded-2xl transition-all duration-300 pointer-events-auto ${
+        className={`mx-auto max-w-[1390px] rounded-2xl transition-all duration-300 pointer-events-auto ${
           scrolled
-            ? 'bg-[#0B1120]/85 backdrop-blur-xl border border-slate-800/90 shadow-[0_12px_40px_-10px_rgba(2,6,23,0.9)]'
-            : 'bg-slate-900/60 backdrop-blur-xl border border-slate-800/70'
+            ? 'bg-[#0B1120]/90 backdrop-blur-xl border border-slate-800/90 shadow-[0_12px_40px_-10px_rgba(2,6,23,0.9)]'
+            : 'bg-slate-900/65 backdrop-blur-xl border border-slate-800/75'
         }`}
       >
         {/* Slim Header Quick-Call & WhatsApp Strip (Desktop/Tablet) */}
-        <div className="hidden sm:flex items-center justify-between gap-4 px-6 py-1.5 border-b border-slate-800/70 text-[11px] text-[#94A3B8]">
+        <div className="hidden sm:flex items-center justify-between gap-4 px-5 py-1.5 border-b border-slate-800/70 text-[11px] text-[#94A3B8]">
           <span className="truncate">
-            Visnagar • Sanskruti S-Square, Mehsana Cross Road
+            Visnagar • SF-001/002, Sanskruti S-Square, Mehsana Cross Road
           </span>
           <div className="flex items-center gap-4 shrink-0">
             <a
@@ -72,51 +72,59 @@ export default function Navbar({ onBookDemo }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-2.5 sm:py-3">
+        <div className="flex items-center justify-between gap-2.5 px-3.5 sm:px-5 py-2.5">
           {/* Brand Logo */}
           <a
             href="#hero"
             onClick={(e) => handleLinkClick(e, '#hero')}
-            className="flex items-center gap-2.5 sm:gap-3 group shrink-0"
+            className="flex items-center gap-2.5 group shrink-0"
           >
             <DualLogoLockup
-              imgHeightClass="h-9 sm:h-11"
-              gapClass="gap-2.5 sm:gap-3"
+              imgHeightClass="h-9 sm:h-10"
+              gapClass="gap-2 sm:gap-2.5"
               showDivider
             />
             <div className="hidden sm:block lg:hidden xl:block shrink-0">
-              <span className="block font-display text-sm font-bold tracking-tight text-[#F8FAFC] whitespace-nowrap">
+              <span className="block font-display text-[13px] font-bold tracking-tight text-[#F8FAFC] whitespace-nowrap">
                 Starling Education Academy
               </span>
-              <span className="block text-[11px] font-medium text-[#94A3B8] tracking-wide whitespace-nowrap">
-                Visnagar • Cognitive &amp; Academic Lab
+              <span className="block text-[10px] font-medium text-[#94A3B8] tracking-wide whitespace-nowrap">
+                Visnagar • Since 2016
               </span>
             </div>
           </a>
 
           {/* Desktop Links */}
-          <div className="hidden lg:flex items-center gap-0.5">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="px-2.5 xl:px-3 py-2 text-[13px] font-medium text-[#94A3B8] hover:text-[#F8FAFC] rounded-lg hover:bg-slate-800/60 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-2 text-xs xl:text-[13px] font-medium text-[#94A3B8] hover:text-[#F8FAFC] rounded-lg hover:bg-slate-800/60 transition-colors whitespace-nowrap"
               >
-                {link.label}
+                {link.hasLock && (
+                  <Lock className="h-3 w-3 text-[#10B981] shrink-0" />
+                )}
+                <span>{link.label}</span>
+                {link.badge && (
+                  <span className="rounded-full bg-emerald-500/15 border border-emerald-400/35 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#10B981]">
+                    {link.badge}
+                  </span>
+                )}
               </a>
             ))}
           </div>
 
           {/* Right CTA + Mobile Toggle */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={onBookDemo}
-              className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#38BDF8] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(37,99,235,0.45)] hover:shadow-[0_0_32px_rgba(56,189,248,0.65)] hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#38BDF8] px-3.5 py-2 text-xs xl:text-sm font-semibold text-white shadow-[0_0_24px_rgba(37,99,235,0.45)] hover:shadow-[0_0_32px_rgba(56,189,248,0.65)] hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
             >
               <span>Book Free Demo</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
 
             <button
@@ -141,17 +149,28 @@ export default function Navbar({ onBookDemo }) {
               transition={{ duration: 0.25, ease: 'easeOut' }}
               className="lg:hidden overflow-hidden border-t border-slate-800/80"
             >
-              <div className="flex flex-col gap-1 p-4">
+              <div className="flex flex-col gap-1 p-4 max-h-[75vh] overflow-y-auto">
                 {NAV_LINKS.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link.href)}
-                    className="px-4 py-3 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-slate-800/70 transition-colors"
+                    className="flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-slate-800/70 transition-colors"
                   >
-                    {link.label}
+                    <span className="inline-flex items-center gap-2">
+                      {link.hasLock && (
+                        <Lock className="h-3.5 w-3.5 text-[#10B981]" />
+                      )}
+                      <span>{link.label}</span>
+                    </span>
+                    {link.badge && (
+                      <span className="rounded-full bg-emerald-500/15 border border-emerald-400/35 px-2 py-0.5 text-[10px] font-bold text-[#10B981]">
+                        {link.badge}
+                      </span>
+                    )}
                   </a>
                 ))}
+
                 <div className="mt-2 pt-2 border-t border-slate-800/80 flex flex-col gap-2">
                   <div className="grid grid-cols-2 gap-2">
                     <a
