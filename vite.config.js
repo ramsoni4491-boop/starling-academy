@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vite';
 
 const KNOWN_NOTE_META = {
@@ -227,7 +228,72 @@ function studyNotesPlugin() {
   };
 }
 
+function emitFlatPwaIconsPlugin() {
+  const iconFiles = [
+    'pwa-192x192.png',
+    'pwa-512x512.png',
+    'pwa-maskable-512x512.png',
+    'apple-touch-icon.png',
+  ];
+  return {
+    name: 'starling-flat-pwa-icons',
+    generateBundle() {
+      for (const file of iconFiles) {
+        if (fs.existsSync(file)) {
+          this.emitFile({
+            type: 'asset',
+            fileName: file,
+            source: fs.readFileSync(file),
+          });
+        }
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), studyNotesPlugin()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    studyNotesPlugin(),
+    emitFlatPwaIconsPlugin(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      manifest: {
+        name: 'Starling Education Academy',
+        short_name: 'Starling Academy',
+        description: 'CBSE & GSEB Coaching, STEM, Abacus & Study Notes in Visnagar',
+        theme_color: '#060913',
+        background_color: '#060913',
+        display: 'standalone',
+        start_url: '/',
+        scope: '/',
+        icons: [
+          {
+            src: '/pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any',
+          },
+          {
+            src: '/pwa-maskable-512x512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,webmanifest}'],
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+      },
+    }),
+  ],
   publicDir: false,
 });
